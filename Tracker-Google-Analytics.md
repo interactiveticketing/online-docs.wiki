@@ -1,10 +1,3 @@
----
-title: |
-    <span id="_8g96jdpow54s" class="anchor"></span>Google Analytics Tracking
-    (*analytics.js*)
-...
-
-Updated 12/15/2014
 
 > [*ga(‘create’, trackingID, options)
 > docs*](#gacreate-trackingid-options-docs)
@@ -31,26 +24,25 @@ Initialize tracking. This must be done before anything else.
 
 **Tracking ID**
 
-Comes in the format “UA-xxxxxxxxx-x”. Provided by API on
+Comes in the format `UA-xxxxxxxxx-x`. Provided by API on
 event.googleAnalytics.
 
 **Options**
 
--   cookieDomain: 'inteactiveticketing.com'
+-   `cookieDomain`: `inteactiveticketing.com`
     > [*docs*](https://developers.google.com/analytics/devguides/collection/analyticsjs/field-reference#cookieDomain)
 
--   allowLinker: true
+-   `allowLinker`: `true`
     > [*docs*](https://developers.google.com/analytics/devguides/collection/analyticsjs/field-reference#allowLinker)
 
 **Example**
 
+````Javascript
 ga('create', 'UA-123456789-1', {
-
-cookieDomain: 'secure.interactiveticketing.com',
-
-allowLinker: true
-
+  cookieDomain: 'secure.interactiveticketing.com',
+  allowLinker: true
 });
+````
 
 ga(‘send’, ‘event’, *options*) [*docs*](https://developers.google.com/analytics/devguides/collection/analyticsjs/events#implementation)
 =======================================================================================================================================
@@ -59,9 +51,9 @@ The purchase system pushes an event every time the page changes.
 
 **Options**
 
--   eventCategory: Interactive Ticketing
+-   `eventCategory`: `Interactive Ticketing`
 
--   eventAction:
+-   `eventAction`:
 
     -   Ticket Selection Step
 
@@ -87,9 +79,9 @@ The purchase system pushes an event every time the page changes.
 
     -   Emailed Friends
 
--   eventLabel: Event Title - Form Title
+-   `eventLabel`: Event Title - Form Title
 
--   eventValue: 1
+-   `eventValue`: `1`
 
 ga(‘send’, ‘pageview’, *options*) [*docs*](https://developers.google.com/analytics/devguides/collection/analyticsjs/pages)
 ==========================================================================================================================
@@ -128,11 +120,10 @@ names:
 
 **Example**
 
-ga(‘send’,
+````Javascript
+ga(‘send’, ‘pageview’, ‘/interactive\_ticketing/clays\_500\_system/purchase\_form/ticket\_selection\_step’);
 
-‘pageview’,
-
-‘/interactive\_ticketing/clays\_500\_system/purchase\_form/ticket\_selection\_step’);
+````
 
 ga(‘require’, ‘ecommerce’) [*docs*](https://developers.google.com/analytics/devguides/collection/analyticsjs/ecommerce)
 =======================================================================================================================
@@ -148,11 +139,11 @@ order is completed (and the user navigates to the print page).
 
 **Options**
 
--   id: order.orderId
+-   `id`: `order.orderId`
 
--   affiliation: event.title
+-   `affiliation`: `event.title`
 
--   revenue: order.grandTotal
+-   `revenue`: `order.grandTotal`
 
 ga(‘ecommerce:addItem’, options) [*docs*](https://developers.google.com/analytics/devguides/collection/analyticsjs/ecommerce#addItem)
 =====================================================================================================================================
@@ -161,15 +152,15 @@ After creating a transaction, order items are pushed.
 
 **Options**
 
--   id: order.orderId
+-   `id`: `order.orderId`
 
--   name: title of the ticket
+-   `name`: title of the ticket
 
--   sku:
+-   `sku`:
 
--   price: dollar amount
+-   `price`: dollar amount
 
--   quantity: number of tickets of this type purchased
+-   `quantity`: number of tickets of this type purchased
 
 ga(‘ecommerce:send’) [*docs*](https://developers.google.com/analytics/devguides/collection/analyticsjs/ecommerce#sendingData)
 =============================================================================================================================
